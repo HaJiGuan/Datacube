@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#04141c">
+<title>数据魔方 · Data Cube</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dc-app">
+
+  <header class="dc-topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="brand-text">
+        <h1>数据魔方 <em>DATA CUBE</em></h1>
+        <p>六面体 · 多源数据 · 自动统计可视化</p>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span class="pill"><span class="dot"></span><span id="dataStatus">示例数据集</span></span>
+      <span class="pill pill-lock">缩放已锁定</span>
+      <span class="pill pill-api" id="apiStatus">API · LOCAL</span>
+    </div>
+  </header>
+
+  <main class="dc-main">
+    <section class="dc-stage-panel">
+      <div class="stage-toolbar">
+        <div class="stage-tip" title="方向键微调 · Q/E 滚转 · 空格暂停自动旋转 · R 复位"><kbd>拖拽</kbd> 跟随鼠标，可连续转满 360° · <kbd>Shift+拖拽</kbd> 滚转 · <kbd>点击面</kbd> 聚焦 · <kbd>1–6</kbd> 切换 · <kbd>R</kbd> 复位</div>
+        <div class="stage-actions">
+          <button class="btn btn-on" id="btnAuto" type="button">自动旋转</button>
+          <button class="btn" id="btnReset" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="dc-scene" id="scene">
+        <div class="dc-glow" aria-hidden="true"></div>
+        <div class="dc-floor" aria-hidden="true"></div>
+      </div>
+
+      <div class="face-nav" id="faceNav"></div>
+
+      <div class="stage-bottom">
+        <div class="focus-info"><span class="focus-label">当前正面</span><b id="focusFaceName">数据分布</b><span class="sep">/</span><span id="focusChartType">—</span></div>
+        <div class="opacity-info" id="opacityInfo">本体 52% · 图表 86%</div>
+      </div>
+    </section>
+
+    <aside class="dc-side">
+
+      <section class="card">
+        <h2><span class="num">01</span> 导入数据</h2>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" multiple>
+          <div class="dz-icon">⇪</div>
+          <div class="dz-main">拖拽文件到这里，或 <b>点击选择</b></div>
+          <div class="dz-sub">支持多选 · 文件仅在浏览器本地解析</div>
+          <div class="dz-formats" id="formatChips"></div>
+        </div>
+        <details class="paste-box">
+          <summary>或直接粘贴 CSV / JSON / 文本</summary>
+          <textarea id="pasteArea" spellcheck="false" placeholder="地区,销售额&#10;华东,1280&#10;华南,960"></textarea>
+          <button class="btn btn-primary" id="btnParseText" type="button">解析并生成图表</button>
+        </details>
+        <div class="dataset-list" id="datasetList"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">02</span> 当前面详情 <span class="head-tag" id="detailTag">—</span></h2>
+        <div class="detail-head"><b id="detailTitle">等待数据</b><span id="detailSub">—</span></div>
+        <div class="detail-chart"><canvas id="detailCanvas"></canvas></div>
+        <div class="detail-stats" id="detailStats"></div>
+        <button class="btn btn-wide" id="btnExport" type="button">导出当前面 PNG</button>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">03</span> 数据预览</h2>
+        <div class="table-meta" id="tableMeta">—</div>
+        <div class="table-wrap"><table id="dataTable"></table></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">04</span> 外观与模式</h2>
+        <label class="slider-row"><span>魔方玻璃不透明度</span><input type="range" id="glassRange" min="25" max="90" value="52"><b id="glassVal">52%</b></label>
+        <label class="slider-row"><span>图表实度</span><input type="range" id="chartRange" min="45" max="100" value="86"><b id="chartVal">86%</b></label>
+        <div class="mode-row" id="modeRow">
+          <button class="seg seg-on" data-mode="single" type="button">单文件 · 六维分析</button>
+          <button class="seg" data-mode="multi" type="button">多文件 · 分面展示</button>
+        </div>
+        <div class="sheet-row" id="sheetRow" hidden>
+          <span>工作表</span><select id="sheetSelect"></select>
+        </div>
+        <div class="api-note" id="apiNote">
+          <b>完全离线 · 隐私优先</b><br>所有文件在浏览器本地解析，不上传任何数据<br>
+          <span>无需联网 / 无需账号 / 可直接转发</span>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <div class="global-drop" id="globalDrop"><div class="gd-inner"><div class="gd-icon">⇪</div><b>松开即可导入</b><span>CSV · Excel · JSON · XML · YAML · Markdown · TXT</span></div></div>
+</div>
+
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/parsers.js"></script>
+<script src="js/analyzer.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/cube.js"></script>
+<script src="js/api.js"></script>
+<script>
+/* 独立部署 / 离线版：无后端时直接以本地模式启动，不发起任何网络请求。
+   若以后接入后端，删除本段即可恢复 js/api.js 自带的 bootstrap。 */
+(function (NS) {
+  if (!NS || !NS.API) return;
+  NS.API.bootstrap = function () {
+    if (NS.bus && NS.bus.emit) NS.bus.emit('api:ready', this.config);
+    return Promise.resolve(this.config);
+  };
+})(window.DataCube);
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>
