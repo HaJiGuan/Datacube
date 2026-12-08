@@ -283,7 +283,3 @@ data-cube/
 
 
 需要支持 CSS 3D transforms、Canvas 2D、Pointer Events、FileReader 的现代浏览器（当前版本 Chrome、Edge、Firefox、Safari）。
-
-### 许可
-
-尚未指定，公开前请补充 `LICENSE` 文件。`vendor/` 中的 SheetJS 遵循其自身许可。
