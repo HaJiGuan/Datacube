@@ -1,0 +1,14 @@
+{
+  "name": "data-cube",
+  "version": "1.0.0",
+  "private": true,
+  "description": "数据魔方 - 六面体 3D 数据可视化，支持常用文件导入与自动统计图表",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
