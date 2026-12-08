@@ -146,9 +146,6 @@ Imported files are parsed locally with `FileReader` / SheetJS and are **never up
 
 Requires a modern browser with CSS 3D transforms, Canvas 2D, Pointer Events and FileReader (current Chrome, Edge, Firefox, Safari).
 
-### License
-
-Not specified yet — add a `LICENSE` file before publishing. SheetJS in `vendor/` keeps its own license.
 
 ---
 
@@ -284,9 +281,6 @@ data-cube/
 | `NS.CubeMath` | 四元数 / 矩阵工具（`qmul`、`qAxis`、`qslerp`、`matrix3d`） |
 | `NS.Analyzer`、`NS.Charts` | 自定义视图与自定义图表渲染器 |
 
-### 隐私与浏览器支持
-
-导入的文件由 `FileReader` / SheetJS 在本地解析，**不会上传**；除非把 `api.enabled` 打开。本地模式下服务端不保存任何数据。
 
 需要支持 CSS 3D transforms、Canvas 2D、Pointer Events、FileReader 的现代浏览器（当前版本 Chrome、Edge、Firefox、Safari）。
 
